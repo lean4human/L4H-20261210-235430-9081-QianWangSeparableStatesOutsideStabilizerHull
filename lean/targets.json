@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-235430-9081-QianWangSeparableStatesOutsideStabilizerHull",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that there exists a separable two-qubit density matrix $\\rho$ such that, for every pair of one-qubit unitaries $U_A,U_B\\in\\mathrm{U}(2)$,\n$$\n(U_A\\otimes U_B)\\rho(U_A\\otimes U_B)^\\dagger\\notin\\operatorname{STAB}_2.\n$$\nA two-qubit witness suffices to establish the existence conjectured in Appendix F for multi-qubit states.",
+          "title": "Qian–Wang’s conjecture on separable states outside the stabilizer hull",
+          "value": "The witness establishes that separability alone does not guarantee membership in the full stabilizer convex hull after a local change of basis."
+        },
+        "zh": {
+          "statement": "证明存在一个两量子比特可分密度矩阵 $\\rho$，使得对任意一对单量子比特酉矩阵 $U_A,U_B\\in\\mathrm{U}(2)$，都有\n$$\n(U_A\\otimes U_B)\\rho(U_A\\otimes U_B)^\\dagger\\notin\\operatorname{STAB}_2.\n$$\n一个两量子比特见证态即可证明附录 F 对多量子比特态所猜想的存在性。",
+          "title": "Qian–Wang 关于局部酉变换无法送入稳定子凸包的可分态猜想",
+          "value": "这个见证态表明，可分性不足以保证通过局部基变换进入完整的稳定子凸包。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dongheng Qian",
+          "Jing Wang"
+        ],
+        "locator": "arXiv:2502.06393v4, Appendix F, PDF p. 8, the separable-state conjecture following the definitions in Eqs. (F1) and (F2).",
+        "path": "README.md",
+        "prior_credit": "Qian and Wang formulate the conjecture and illustrate it with a two-qubit separable mixture. The TrureTuring resolution proves a rank-two family of obstructions and obtains a concrete two-qubit witness.",
+        "revision": "86012903072a27ddd332b6f419af1fc92d38d576",
+        "sha256": "3ff0c6a2c034d841cfa7ba64433048e3154fd576b76ac3e887afc3636f8fad7a"
+      },
+      "state": "preparing",
+      "target_digest": "5b97b44f57d5cf29c9ac92e86b0dec795d253a0f1395e9d2fa38d9b29db24fe6"
+    }
+  }
 }
