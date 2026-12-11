@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank-deficient witnesses remain eligible. The single-qubit reachability observation motivates using two qubits.",
+      "clause": "two-qubit-witness",
+      "conclusion": "A state witnessing the two-qubit obstruction disproves universal reachability over the source domain.",
+      "definitions": "The row and column index for the candidate density matrix is the product of two two-element sets.",
+      "dependencies": "The state quantifier relies on the joint index and the density and product-hull predicates.",
+      "hypotheses": "The witness is both a density matrix and a member of the convex hull for separability.",
+      "nonvacuity": "The upstream theorem supplies a concrete rank-two state in this dimension with all required predicates.",
+      "quantifiers": "The outer existential selects one four-by-four state before the two unitary factors are quantified.",
+      "scope_and_credit": "Qian and Wang give the conjecture and its two-qubit test case after equation F3 in Appendix F.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonzero rank-deficient matrix can qualify. The zero matrix fails the trace requirement.",
+      "clause": "density",
+      "conclusion": "The selected witness must satisfy the two density requirements in addition to separability.",
+      "definitions": "The matrix positive-semidefinite predicate and its complex trace equal to one encode the density requirement.",
+      "dependencies": "Mathlib supplies positive semidefiniteness and trace for the joint matrix space.",
+      "hypotheses": "Positive semidefiniteness allows zero eigenvalues, and the trace condition fixes total mass to one.",
+      "nonvacuity": "A normalized rank-one projector satisfies both density requirements, and the fixed witness has rank two.",
+      "quantifiers": "Both density conditions apply to the same existential witness before any change of basis.",
+      "scope_and_credit": "The density conditions give the usual meaning of the states mixed in Appendix F, equation F1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Single pure products and zero weights are admitted. The quantifiers impose no rank requirement on the mixture.",
+      "clause": "separability",
+      "conclusion": "Membership in the hull gives exactly a convex mixture of normalized pure product projectors.",
+      "definitions": "Each component of the tensor vector is the product of one complex entry from each factor. Its outer product with the conjugate vector is the rank-one projector.",
+      "dependencies": "This clause uses the joint index, unitVector, Matrix.vecMulVec and the real convexHull.",
+      "hypotheses": "The two one-qubit vectors each have squared norm one. Real hull membership enforces convex weights.",
+      "nonvacuity": "The computational-basis vector for zero in each qubit gives a normalized product projector in the generating set.",
+      "quantifiers": "Each generator of the convex hull has its own pair of one-qubit unit vectors.",
+      "scope_and_credit": "This is the two-qubit density-matrix interpretation of the authors’ equation F1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An identity factor on one qubit is allowed. The stabilizer predicate separately excludes the two overall signed identities.",
+      "clause": "signed-pauli-products",
+      "conclusion": "The predicate admits the signed Hermitian two-qubit Pauli matrices needed by the stabilizer definition.",
+      "definitions": "The four Lean constructors encode identity and the three standard Pauli matrices, using imaginary unit times X times Z for Y.",
+      "dependencies": "The predicate uses pauliMatrix, the product index and Mathlib’s Kronecker product.",
+      "hypotheses": "The generator is a signed tensor product. The restriction to real signs gives Hermitian Pauli products.",
+      "nonvacuity": "Taking the Pauli Z matrix on the first factor and the identity on the second gives a permitted generator.",
+      "quantifiers": "Each generator has a pair of independently chosen basis Pauli matrices and a choice of one of two signs.",
+      "scope_and_credit": "The signed Pauli encoding makes explicit the stabilizer convention used in the source’s equation F2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a generator is either signed identity, or the pair agrees up to sign, the definition excludes that pair.",
+      "clause": "pure-stabilizers",
+      "conclusion": "Both matrix-vector equations fix the same unit vector with eigenvalue positive one.",
+      "definitions": "Two commuting signed Pauli generators independent modulo sign give a subgroup with four elements that jointly fixes one two-qubit pure state up to phase.",
+      "dependencies": "This clause uses normalization, signed Pauli products, commutation and matrix action on vectors.",
+      "hypotheses": "The vector is normalized. The four identity exclusions and the two pairwise inequalities enforce generator independence.",
+      "nonvacuity": "The Z matrices on opposite factors furnish commuting independent generators fixing the computational zero-zero vector.",
+      "quantifiers": "The vector must admit a pair of signed Hermitian Pauli generators that fixes it simultaneously.",
+      "scope_and_credit": "The generator description spells out the pure stabilizer states of equation F2 on the two-qubit space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hull contains each pure projector and probabilistic mixtures with arbitrary nonnegative weights summing to one.",
+      "clause": "full-stabilizer-hull",
+      "conclusion": "The resulting set is the full two-qubit stabilizer hull used in the conjecture.",
+      "definitions": "An outer product with the conjugate vector is its rank-one projector. The real convex hull comprises their probabilistic mixtures.",
+      "dependencies": "The definition uses pureStabilizer, the complex outer product and Mathlib’s real convex hull.",
+      "hypotheses": "Every vector contributing a generating projector satisfies the same pure stabilizer predicate.",
+      "nonvacuity": "The computational zero-zero stabilizer projector shows the hull is nonempty.",
+      "quantifiers": "The generating set ranges over all normalized pure stabilizer vectors that satisfy the two-qubit predicate.",
+      "scope_and_credit": "The reference set comes from equation F2, which Qian and Wang use for the conjecture after equation F3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity pair is quantified. A single successful local change of basis would invalidate that particular witness.",
+      "clause": "local-conjugation",
+      "conclusion": "For every local conjugate of the chosen state, membership in the full stabilizer hull is false.",
+      "definitions": "The tensor product of the two factors acts on the joint matrix by left multiplication and right multiplication by its adjoint.",
+      "dependencies": "The conclusion uses unitaryGroup, the Kronecker product, the matrix star operation and the full stabilizer hull.",
+      "hypotheses": "Each factor is unitary. One pair acts on the entire state selected by the outer existential quantifier.",
+      "nonvacuity": "The local group is nonempty and the upstream result verifies nonmembership for a single witness across the full group.",
+      "quantifiers": "The universal quantifier ranges independently over both single-qubit unitary groups after the state has been chosen.",
+      "scope_and_credit": "The local-action quantifiers encode the obstruction conjectured by Qian and Wang in Appendix F.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "838ef2d12284caa6f2e0ca8191343b9b2f8a8ee5169777cb84bdd345e188daa5",
+  "repository": "lean4human/L4H-20261210-235430-9081-QianWangSeparableStatesOutsideStabilizerHull",
+  "reviewer_operation": "site-review-w1j40Np4X9bG8otoZjVLSTZ9Dd9YT_JOrqrjWb2MEXA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Qian and Wang pose the conjecture after equation F3 in Appendix F. Equations F1 and F2 fix separability and the full stabilizer hull. Equation F4 illustrates the two-qubit setting numerically. The seven clauses account for one existential density matrix, separability, signed Pauli generators, pure stabilizers, their real convex hull and universal local conjugation. One two-qubit obstruction suffices to refute universal reachability. The fixed theorem proves the frozen existential statement.",
+  "source_digest": "3ff0c6a2c034d841cfa7ba64433048e3154fd576b76ac3e887afc3636f8fad7a",
+  "target_id": "proposition"
+}
