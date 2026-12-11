@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that there exists a separable two-qubit density matrix $\\rho$",
+      "id": "two-qubit-witness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ ρ : Matrix QianWangStabilizer.Index QianWangStabilizer.Index ℂ,\n    (ρ.PosSemidef ∧ ρ.trace = 1) ∧\n      ρ ∈ convexHull ℝ QianWangStabilizer.productPureProjectors ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite and has trace one.",
+      "id": "density",
+      "lean_fragment": "  ∃ ρ : Matrix QianWangStabilizer.Index QianWangStabilizer.Index ℂ,\n    (ρ.PosSemidef ∧ ρ.trace = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Separability means membership in the real convex hull of the projectors onto normalized product vectors $a\\otimes b$ with $a,b\\in\\mathbb{C}^2$.",
+      "id": "separability",
+      "lean_fragment": "def QianWangStabilizer.productPureProjectors :\n    Set (Matrix QianWangStabilizer.Index QianWangStabilizer.Index ℂ) :=\n  {A | ∃ a b : Fin 2 → ℂ, QianWangStabilizer.unitVector a ∧ QianWangStabilizer.unitVector b ∧\n    let v : QianWangStabilizer.Index → ℂ := fun i => a i.1 * b i.2\n    A = Matrix.vecMulVec v (star v)}\n\ndef wishpool_target_prop : Prop :=\n  ∃ ρ : Matrix QianWangStabilizer.Index QianWangStabilizer.Index ℂ,\n    (ρ.PosSemidef ∧ ρ.trace = 1) ∧\n      ρ ∈ convexHull ℝ QianWangStabilizer.productPureProjectors ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each product is of the form $\\pm(P_A\\otimes P_B)$ with $P_A,P_B\\in\\{I,X,Y,Z\\}$.",
+      "id": "signed-pauli-products",
+      "lean_fragment": "def QianWangStabilizer.isHermitianPauli\n    (P : Matrix QianWangStabilizer.Index QianWangStabilizer.Index ℂ) : Prop :=\n  ∃ a b : QianWangStabilizer.Pauli,\n    P = QianWangStabilizer.pauliMatrix a ⊗ₖ QianWangStabilizer.pauliMatrix b ∨\n    P = -(QianWangStabilizer.pauliMatrix a ⊗ₖ QianWangStabilizer.pauliMatrix b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a vector is a unit vector in the common $+1$ eigenspace of two commuting signed Pauli products. Each product is of the form $\\pm(P_A\\otimes P_B)$ with $P_A,P_B\\in\\{I,X,Y,Z\\}$. Neither generator equals $\\pm I_4$, and the generators are distinct up to sign.",
+      "id": "pure-stabilizers",
+      "lean_fragment": "def QianWangStabilizer.pureStabilizer (ψ : QianWangStabilizer.Index → ℂ) : Prop :=\n  QianWangStabilizer.unitVector ψ ∧\n    ∃ P Q : Matrix QianWangStabilizer.Index QianWangStabilizer.Index ℂ,\n      QianWangStabilizer.isHermitianPauli P ∧ QianWangStabilizer.isHermitianPauli Q ∧\n        P ≠ 1 ∧ P ≠ -1 ∧ Q ≠ 1 ∧ Q ≠ -1 ∧ Q ≠ P ∧ Q ≠ -P ∧\n        P * Q = Q * P ∧ P *ᵥ ψ = ψ ∧ Q *ᵥ ψ = ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $\\operatorname{STAB}_2$ is the real convex hull of the projectors onto all pure two-qubit stabilizer vectors.",
+      "id": "full-stabilizer-hull",
+      "lean_fragment": "def QianWangStabilizer.stabilizerHull :\n    Set (Matrix QianWangStabilizer.Index QianWangStabilizer.Index ℂ) :=\n  convexHull ℝ {A | ∃ ψ : QianWangStabilizer.Index → ℂ,\n    QianWangStabilizer.pureStabilizer ψ ∧ A = Matrix.vecMulVec ψ (star ψ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(U_A\\otimes U_B)\\rho(U_A\\otimes U_B)^\\dagger\\notin\\operatorname{STAB}_2.\n$$",
+      "id": "local-conjugation",
+      "lean_fragment": "      ∀ UA UB : Matrix.unitaryGroup (Fin 2) ℂ,\n        let U := (UA : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ (UB : Matrix (Fin 2) (Fin 2) ℂ)\n        U * ρ * star U ∉ QianWangStabilizer.stabilizerHull",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-86012903072a27ddd332b6f419af1fc92d38d576",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies a separable two-qubit density matrix whose entire orbit under independent one-qubit unitary transformations misses the convex hull of all pure two-qubit stabilizer projectors. The formal statement fixes the density, separability, stabilizer and conjugation conditions.",
+      "credit": "Dongheng Qian and Jing Wang posed the conjecture in Appendix F of Quantum non-local nonstabilizerness and gave numerical evidence using a two-qubit state. The Trureturing contributors proved an exact rank-two family and specialized it to a concrete two-qubit witness.",
+      "motivation": "Any one-qubit density matrix can be diagonalized by a unitary change of basis. Appendix F asks whether separability lets every multi-qubit state enter the full stabilizer convex hull by local unitary changes of basis. A two-qubit witness settles the conjecture.",
+      "statement": "Prove that there exists a separable two-qubit density matrix $\\rho$ such that, for every pair of one-qubit unitaries $U_A,U_B\\in\\mathrm{U}(2)$,\n$$\n(U_A\\otimes U_B)\\rho(U_A\\otimes U_B)^\\dagger\\notin\\operatorname{STAB}_2.\n$$\nA two-qubit witness suffices to establish the existence conjectured in Appendix F for multi-qubit states.",
+      "title": "Qian–Wang’s conjecture on separable states outside the stabilizer hull"
+    },
+    "zh": {
+      "contribution": "目标明确刻画一个两量子比特可分密度矩阵，其在任意一对单量子比特酉变换下所得的整个轨道均与所有纯两量子比特稳定子投影的凸包不相交。形式化分别给出了密度、可分性、稳定子和共轭的条件。",
+      "credit": "Dongheng Qian 和 Jing Wang 在论文附录 F 提出猜想，并以一个两量子比特态给出数值证据。Trureturing 贡献者严格证明了一族秩二态满足阻碍条件，并从中选取一个具体的两量子比特见证态。",
+      "motivation": "任意单量子比特密度矩阵均可通过酉基变换对角化。附录 F 追问所有可分多量子比特态是否都能通过局部酉变换进入完整的稳定子凸包。一个两量子比特见证态即可解决该猜想。",
+      "statement": "证明存在一个两量子比特可分密度矩阵 $\\rho$，使得对任意一对单量子比特酉矩阵 $U_A,U_B\\in\\mathrm{U}(2)$，都有\n$$\n(U_A\\otimes U_B)\\rho(U_A\\otimes U_B)^\\dagger\\notin\\operatorname{STAB}_2.\n$$\n一个两量子比特见证态即可证明附录 F 对多量子比特态所猜想的存在性。",
+      "title": "Qian–Wang 关于局部酉变换无法送入稳定子凸包的可分态猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-235430-9081-QianWangSeparableStatesOutsideStabilizerHull",
+  "review_scope": {
+    "boundary_cases": "The identity pair is included, so the witness itself must be outside the hull. Rank-deficient density matrices are allowed. The Pauli-generator conditions exclude both signs of the identity and both signs of the other generator.",
+    "correspondence": {
+      "conclusion": "There is one such state for which every local conjugate lies outside the full two-qubit stabilizer convex hull. The same density matrix is used across the universal quantifier over the two local factors.",
+      "correspondence": "The dimension fixed by the target is the dimension used for the Appendix F example. An obstruction there provides a counterexample to universal reachability across multi-qubit states. In Lean the witness proposition itself is proved.",
+      "definitions": "Equation F1 gives convex mixtures of pure product states. Equation F2 gives the full convex hull of pure stabilizer states. The frozen target uses their two-qubit forms with normalized vectors, complex rank-one projectors and real convex combinations.",
+      "hypotheses": "The witness is positive semidefinite, has trace one and belongs to the product-projector convex hull. The two unitary factors range independently over the entire one-qubit unitary group.",
+      "reviewer": "site-review-w1j40Np4X9bG8otoZjVLSTZ9Dd9YT_JOrqrjWb2MEXA",
+      "scope": "The target asks for a two-qubit witness. One witness in that dimension refutes the universal reachability claim for separable multi-qubit states. The pinned theorem supplies a rank-two instance and the estimate for the state in equation F4 remains numerical evidence.",
+      "source_statement": "In Appendix F, page 8, Qian and Wang conjecture that the claim that every separable multi-qubit state can reach the stabilizer convex hull by local unitaries is false. Equation F4 gives a two-qubit candidate and the following paragraph gives numerical evidence."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its quantum predicates explicitly. The proof adapter transports the fixed Trureturing result by comparing Pauli matrices, pure stabilizers, projectors, separability and local conjugation.",
+    "domains": "The qubit space is two-dimensional over the complex numbers and the joint index is a product of two two-element index sets. Matrices act on the corresponding four-dimensional space. Convex coefficients are real.",
+    "nonvacuity": "Normalized product vectors and independent commuting stabilizer generators give concrete examples for both hull definitions. Identity matrices give a local-unitary pair. The pinned result constructs a density matrix satisfying every witness requirement.",
+    "preparer": "site-publication-86012903072a27ddd332b6f419af1fc92d38d576",
+    "reviewer": "site-review-w1j40Np4X9bG8otoZjVLSTZ9Dd9YT_JOrqrjWb2MEXA",
+    "source_sha256": "3ff0c6a2c034d841cfa7ba64433048e3154fd576b76ac3e887afc3636f8fad7a",
+    "target_digest": "5b97b44f57d5cf29c9ac92e86b0dec795d253a0f1395e9d2fa38d9b29db24fe6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dongheng Qian",
+      "Jing Wang"
+    ],
+    "locator": "arXiv:2502.06393v4, Appendix F, PDF p. 8, the separable-state conjecture following the definitions in Eqs. (F1) and (F2).",
+    "path": "README.md",
+    "prior_credit": "Qian and Wang formulate the conjecture and illustrate it with a two-qubit separable mixture. The TrureTuring resolution proves a rank-two family of obstructions and obtains a concrete two-qubit witness.",
+    "revision": "86012903072a27ddd332b6f419af1fc92d38d576",
+    "sha256": "3ff0c6a2c034d841cfa7ba64433048e3154fd576b76ac3e887afc3636f8fad7a"
+  },
+  "source_digest": "3ff0c6a2c034d841cfa7ba64433048e3154fd576b76ac3e887afc3636f8fad7a",
+  "sources": {
+    "README.md": {
+      "sha256": "3ff0c6a2c034d841cfa7ba64433048e3154fd576b76ac3e887afc3636f8fad7a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder Kronecker\n\ninductive QianWangStabilizer.Pauli\n  | I | X | Y | Z\n\ndef QianWangStabilizer.qubitX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]\n\ndef QianWangStabilizer.qubitZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n\nnoncomputable def QianWangStabilizer.pauliMatrix :\n    QianWangStabilizer.Pauli → Matrix (Fin 2) (Fin 2) ℂ\n  | .I => 1\n  | .X => QianWangStabilizer.qubitX\n  | .Y => Complex.I • (QianWangStabilizer.qubitX * QianWangStabilizer.qubitZ)\n  | .Z => QianWangStabilizer.qubitZ\n\nabbrev QianWangStabilizer.Index := Fin 2 × Fin 2\n\ndef QianWangStabilizer.unitVector {n : Type*} [Fintype n] (x : n → ℂ) : Prop :=\n  star x ⬝ᵥ x = 1\n\ndef QianWangStabilizer.isHermitianPauli\n    (P : Matrix QianWangStabilizer.Index QianWangStabilizer.Index ℂ) : Prop :=\n  ∃ a b : QianWangStabilizer.Pauli,\n    P = QianWangStabilizer.pauliMatrix a ⊗ₖ QianWangStabilizer.pauliMatrix b ∨\n    P = -(QianWangStabilizer.pauliMatrix a ⊗ₖ QianWangStabilizer.pauliMatrix b)\n\ndef QianWangStabilizer.pureStabilizer (ψ : QianWangStabilizer.Index → ℂ) : Prop :=\n  QianWangStabilizer.unitVector ψ ∧\n    ∃ P Q : Matrix QianWangStabilizer.Index QianWangStabilizer.Index ℂ,\n      QianWangStabilizer.isHermitianPauli P ∧ QianWangStabilizer.isHermitianPauli Q ∧\n        P ≠ 1 ∧ P ≠ -1 ∧ Q ≠ 1 ∧ Q ≠ -1 ∧ Q ≠ P ∧ Q ≠ -P ∧\n        P * Q = Q * P ∧ P *ᵥ ψ = ψ ∧ Q *ᵥ ψ = ψ\n\ndef QianWangStabilizer.stabilizerHull :\n    Set (Matrix QianWangStabilizer.Index QianWangStabilizer.Index ℂ) :=\n  convexHull ℝ {A | ∃ ψ : QianWangStabilizer.Index → ℂ,\n    QianWangStabilizer.pureStabilizer ψ ∧ A = Matrix.vecMulVec ψ (star ψ)}\n\ndef QianWangStabilizer.productPureProjectors :\n    Set (Matrix QianWangStabilizer.Index QianWangStabilizer.Index ℂ) :=\n  {A | ∃ a b : Fin 2 → ℂ, QianWangStabilizer.unitVector a ∧ QianWangStabilizer.unitVector b ∧\n    let v : QianWangStabilizer.Index → ℂ := fun i => a i.1 * b i.2\n    A = Matrix.vecMulVec v (star v)}\n\ndef wishpool_target_prop : Prop :=\n  ∃ ρ : Matrix QianWangStabilizer.Index QianWangStabilizer.Index ℂ,\n    (ρ.PosSemidef ∧ ρ.trace = 1) ∧\n      ρ ∈ convexHull ℝ QianWangStabilizer.productPureProjectors ∧\n      ∀ UA UB : Matrix.unitaryGroup (Fin 2) ℂ,\n        let U := (UA : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ (UB : Matrix (Fin 2) (Fin 2) ℂ)\n        U * ρ * star U ∉ QianWangStabilizer.stabilizerHull\n",
+    "state": "preparing",
+    "target_digest": "5b97b44f57d5cf29c9ac92e86b0dec795d253a0f1395e9d2fa38d9b29db24fe6"
+  },
+  "target_id": "proposition"
+}

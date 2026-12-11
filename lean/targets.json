@@ -24,6 +24,30 @@
           "value": "这个见证态表明，可分性不足以保证通过局部基变换进入完整的稳定子凸包。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity pair is included, so the witness itself must be outside the hull. Rank-deficient density matrices are allowed. The Pauli-generator conditions exclude both signs of the identity and both signs of the other generator.",
+        "correspondence": {
+          "conclusion": "There is one such state for which every local conjugate lies outside the full two-qubit stabilizer convex hull. The same density matrix is used across the universal quantifier over the two local factors.",
+          "correspondence": "The dimension fixed by the target is the dimension used for the Appendix F example. An obstruction there provides a counterexample to universal reachability across multi-qubit states. In Lean the witness proposition itself is proved.",
+          "definitions": "Equation F1 gives convex mixtures of pure product states. Equation F2 gives the full convex hull of pure stabilizer states. The frozen target uses their two-qubit forms with normalized vectors, complex rank-one projectors and real convex combinations.",
+          "hypotheses": "The witness is positive semidefinite, has trace one and belongs to the product-projector convex hull. The two unitary factors range independently over the entire one-qubit unitary group.",
+          "reviewer": "site-review-w1j40Np4X9bG8otoZjVLSTZ9Dd9YT_JOrqrjWb2MEXA",
+          "scope": "The target asks for a two-qubit witness. One witness in that dimension refutes the universal reachability claim for separable multi-qubit states. The pinned theorem supplies a rank-two instance and the estimate for the state in equation F4 remains numerical evidence.",
+          "source_statement": "In Appendix F, page 8, Qian and Wang conjecture that the claim that every separable multi-qubit state can reach the stabilizer convex hull by local unitaries is false. Equation F4 gives a two-qubit candidate and the following paragraph gives numerical evidence."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its quantum predicates explicitly. The proof adapter transports the fixed Trureturing result by comparing Pauli matrices, pure stabilizers, projectors, separability and local conjugation.",
+        "domains": "The qubit space is two-dimensional over the complex numbers and the joint index is a product of two two-element index sets. Matrices act on the corresponding four-dimensional space. Convex coefficients are real.",
+        "evidence": {
+          "audit_sha256": "785c469bb0c557bbce5e8d9a5dc79343d29fb8778c2d434f24e816db9cdf85b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "838ef2d12284caa6f2e0ca8191343b9b2f8a8ee5169777cb84bdd345e188daa5"
+        },
+        "nonvacuity": "Normalized product vectors and independent commuting stabilizer generators give concrete examples for both hull definitions. Identity matrices give a local-unitary pair. The pinned result constructs a density matrix satisfying every witness requirement.",
+        "preparer": "site-publication-86012903072a27ddd332b6f419af1fc92d38d576",
+        "reviewer": "site-review-w1j40Np4X9bG8otoZjVLSTZ9Dd9YT_JOrqrjWb2MEXA",
+        "source_sha256": "3ff0c6a2c034d841cfa7ba64433048e3154fd576b76ac3e887afc3636f8fad7a",
+        "target_digest": "5b97b44f57d5cf29c9ac92e86b0dec795d253a0f1395e9d2fa38d9b29db24fe6"
+      },
       "source": {
         "authors": [
           "Dongheng Qian",
@@ -35,7 +59,7 @@
         "revision": "86012903072a27ddd332b6f419af1fc92d38d576",
         "sha256": "3ff0c6a2c034d841cfa7ba64433048e3154fd576b76ac3e887afc3636f8fad7a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b97b44f57d5cf29c9ac92e86b0dec795d253a0f1395e9d2fa38d9b29db24fe6"
     }
   }
