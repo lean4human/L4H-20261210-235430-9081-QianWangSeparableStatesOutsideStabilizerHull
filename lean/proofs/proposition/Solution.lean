@@ -49,12 +49,22 @@ private theorem qianWangPureStabilizer_iff (ψ : QianWangStabilizer.Index → �
 private theorem qianWangStabilizerHull_eq : QianWangStabilizer.stabilizerHull = STAB := by
   simp only [QianWangStabilizer.stabilizerHull, STAB, qianWangPureStabilizer_iff, rankOneDensity]
 
+private theorem qianWangProductPureProjectors_subset :
+    ProductPureProjectors ⊆ QianWangStabilizer.productPureProjectors := by
+  intro A hA
+  obtain ⟨a, b, ha, hb, rfl⟩ := hA
+  refine ⟨a, b, ha, hb, ?_⟩
+  have hvector : productVector a b = (fun i : QianWangStabilizer.Index => a i.1 * b i.2) := by
+    funext i
+    rcases i with ⟨i, j⟩
+    simp only [productVector, Function.uncurry_apply_pair, Matrix.vecMulVec_apply]
+  simp only [rankOneDensity, hvector]
+
 theorem wishpool_solution : wishpool_target_prop := by
   obtain ⟨ρ, hdensity, hsep, havoids⟩ :=
     D5.S3.Quantum.Information.SeparableStateLocalUnitaryStabilizerObstruction.result
-  have hsep' : ρ ∈ convexHull ℝ QianWangStabilizer.productPureProjectors := by
-    simpa only [Separable, ProductPureProjectors, QianWangStabilizer.productPureProjectors,
-      QianWangStabilizer.unitVector, unitVector, rankOneDensity, productVector] using hsep
+  have hsep' : ρ ∈ convexHull ℝ QianWangStabilizer.productPureProjectors :=
+    convexHull_mono qianWangProductPureProjectors_subset hsep
   refine ⟨ρ, hdensity, hsep', ?_⟩
   intro UA UB
   simpa only [localAction, localMatrix, unitaryEvolution, qianWangStabilizerHull_eq] using
